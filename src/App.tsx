@@ -92,47 +92,6 @@ const FULL_PORTION_EXAM_IDS = new Set([
   'jee-adv-2027',
 ]);
 
-const CHAPTER_NAME_ALIASES: Record<string, string> = {
-  // Physics (safe 1-to-1)
-  'ac': 'Alternating Currents',
-  'alternating current': 'Alternating Currents',
-  'emi': 'Electromagnetic Induction',
-  'e.m. waves': 'Electromagnetic Waves',
-  'mec': 'Magnetic Effects of Current',
-  'moving charges and magnetism': 'Magnetic Effects of Current',
-  'magnetism and matter': 'Magnetism',
-  // Chemistry (safe 1-to-1)
-  'ioc: chemical bonding': 'Chemical Bonding and Molecular Structure',
-  'ioc: co-ordination compound': 'Coordination Compounds',
-  'ioc: d-block & f-block': 'd- and f-Block Elements',
-  'the d- and f-block elements': 'd- and f-Block Elements',
-  'ioc: p-block': 'p-Block Elements',
-  'ioc: periodic table': 'Periodic Table',
-  'oc: biomolecules / amino acids': 'Biomolecules',
-  'oc: biomolecules': 'Biomolecules',
-  'oc: goc': 'GOC',
-  'oc: hydrocarbon': 'Hydrocarbons',
-  'oc: practical organic chemistry': 'Practical Chemistry',
-  'pc: atomic structure': 'Atomic Structure',
-  'pc: chemical kinetics': 'Chemical Kinetics',
-  'pc: electrochemistry': 'Electrochemistry',
-  'pc: liquid solution': 'Solutions',
-  'pc: mole concept': 'Some Basic Concepts in Chemistry',
-  'pc: redox': 'Redox Reactions',
-  'pc: thermodynamics': 'Chemical Thermodynamics',
-  // Maths (safe 1-to-1)
-  '3-d geometry': 'Three-Dimensional Geometry',
-  'differential equation': 'Differential Equations',
-  'permutation & combination': 'Permutations and Combinations',
-  'sequence & series': 'Sequence and Series',
-  'vectors': 'Vector Algebra',
-  'integrals': 'Integral Calculus',
-};
-
-function normalizeAlias(name: string): string {
-  return CHAPTER_NAME_ALIASES[name.trim().toLowerCase()] ?? name;
-}
-
 function sameChapterNames(a?: ChapterItem[], b?: ChapterItem[]): boolean {
   if (!a || !b || a.length !== b.length) return false;
   return a.every((ch, i) => ch.name === b[i].name);
@@ -143,40 +102,27 @@ function upgradeFullSyllabusPortions(list: ExamEntry[]): { exams: ExamEntry[]; c
   let changed = false;
   const next = list.map((ex) => {
     const seed = seedById.get(ex.id);
+    if (!seed) return ex;
     const isFullExam = FULL_PORTION_EXAM_IDS.has(ex.id);
     const subjects: SubjectKey[] = ['physics', 'chemistry', 'maths', 'cs', 'english'];
     let exChanged = false;
     const portions = { ...ex.portions };
     for (const subj of subjects) {
       const currentList = ex.portions[subj];
-      if (!currentList) continue;
-      const seedList = seed?.portions[subj];
+      const seedList = seed.portions[subj];
+      if (!seedList || seedList.length === 0 || isOnlyFullSyllabus(seedList)) continue;
       const shouldReplace =
-        Boolean(seedList && seedList.length > 0 && !isOnlyFullSyllabus(seedList)) &&
-        (isOnlyFullSyllabus(currentList) ||
-          (isFullExam && (subj === 'physics' || subj === 'chemistry' || subj === 'maths') && !sameChapterNames(currentList, seedList)));
-      if (shouldReplace && seedList) {
+        isOnlyFullSyllabus(currentList) ||
+        (isFullExam && (subj === 'physics' || subj === 'chemistry' || subj === 'maths') && !sameChapterNames(currentList, seedList));
+      if (shouldReplace) {
         const prevByName = new Map(
-          currentList.map((ch) => [normalizeAlias(ch.name).trim().toLowerCase(), ch])
+          (currentList ?? []).map((ch) => [ch.name.trim().toLowerCase(), ch])
         );
         portions[subj] = seedList.map((ch) => {
           const prev = prevByName.get(ch.name.trim().toLowerCase());
           return prev ? { ...prev, id: ch.id, name: ch.name } : { ...ch };
         });
         exChanged = true;
-      } else {
-        // Safe in-place rename preserving every status field (stage, done, notes, flagged, confidence, plannedDate).
-        let listChanged = false;
-        const renamed = currentList.map((ch) => {
-          const nextName = normalizeAlias(ch.name);
-          if (nextName === ch.name) return ch;
-          listChanged = true;
-          return { ...ch, name: nextName };
-        });
-        if (listChanged) {
-          portions[subj] = renamed;
-          exChanged = true;
-        }
       }
     }
     if (!exChanged) return ex;

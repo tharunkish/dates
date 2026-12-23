@@ -134,7 +134,7 @@ export const ChapterRow: React.FC<ChapterRowProps> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '8px',
-          padding: '4px 2px',
+          padding: '6px 4px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flex: 1, minWidth: 0 }}>
@@ -195,28 +195,28 @@ export const ChapterRow: React.FC<ChapterRowProps> = ({
         <div
           id={panelId}
           style={{
-            background: 'rgba(255, 255, 255, 0.03)',
-            border: '1px solid rgba(255, 255, 255, 0.07)',
-            borderRadius: '8px',
-            padding: '10px',
-            margin: '2px 0 6px',
+            background: 'rgba(255, 255, 255, 0.04)',
+            border: '1px solid rgba(255, 255, 255, 0.1)',
+            borderRadius: '10px',
+            padding: '14px',
+            margin: '6px 0 10px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '8px',
+            gap: '12px',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span className="mono" style={labelStyle}>
               Stage
             </span>
             <StageSelector stage={stage} onChange={onSetStage} />
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <span className="mono" style={labelStyle}>
               Confidence
             </span>
-            <div style={{ display: 'flex', gap: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
               {CONFIDENCE_LEVELS.map((level) => {
                 const meta = CONFIDENCE_META[level];
                 const active = chapter.confidence === level;
@@ -227,12 +227,12 @@ export const ChapterRow: React.FC<ChapterRowProps> = ({
                     aria-pressed={active}
                     onClick={() => onUpdate({ confidence: active ? undefined : level })}
                     style={{
-                      padding: '4px 9px',
-                      borderRadius: '6px',
-                      fontSize: '11.5px',
+                      padding: '5px 11px',
+                      borderRadius: '7px',
+                      fontSize: '12px',
                       cursor: 'pointer',
-                      border: `1px solid ${active ? meta.color : 'rgba(255,255,255,0.08)'}`,
-                      background: active ? meta.bg : 'rgba(255,255,255,0.02)',
+                      border: `1px solid ${active ? meta.color : 'rgba(255,255,255,0.09)'}`,
+                      background: active ? meta.bg : 'rgba(255,255,255,0.025)',
                       color: active ? meta.color : '#A1A1AA',
                     }}
                   >
@@ -240,30 +240,30 @@ export const ChapterRow: React.FC<ChapterRowProps> = ({
                   </button>
                 );
               })}
+              <button
+                type="button"
+                aria-pressed={Boolean(chapter.flagged)}
+                onClick={() => onUpdate({ flagged: !chapter.flagged })}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px',
+                  padding: '5px 11px',
+                  borderRadius: '7px',
+                  fontSize: '12px',
+                  cursor: 'pointer',
+                  border: `1px solid ${chapter.flagged ? FLAG_COLOR : 'rgba(255,255,255,0.09)'}`,
+                  background: chapter.flagged ? 'rgba(251, 191, 36, 0.14)' : 'rgba(255,255,255,0.025)',
+                  color: chapter.flagged ? FLAG_COLOR : '#A1A1AA',
+                }}
+              >
+                <Flag size={11} />
+                {chapter.flagged ? 'Flagged' : 'Flag for focus'}
+              </button>
             </div>
-            <button
-              type="button"
-              aria-pressed={Boolean(chapter.flagged)}
-              onClick={() => onUpdate({ flagged: !chapter.flagged })}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '5px',
-                padding: '4px 9px',
-                borderRadius: '6px',
-                fontSize: '11.5px',
-                cursor: 'pointer',
-                border: `1px solid ${chapter.flagged ? FLAG_COLOR : 'rgba(255,255,255,0.08)'}`,
-                background: chapter.flagged ? 'rgba(251, 191, 36, 0.14)' : 'rgba(255,255,255,0.02)',
-                color: chapter.flagged ? FLAG_COLOR : '#A1A1AA',
-              }}
-            >
-              <Flag size={11} />
-              {chapter.flagged ? 'Flagged' : 'Flag for focus'}
-            </button>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <span className="mono" style={labelStyle}>
                 Notes
@@ -275,7 +275,7 @@ export const ChapterRow: React.FC<ChapterRowProps> = ({
             <textarea
               className="sleek-textarea"
               rows={3}
-              style={{ fontSize: '12px', padding: '8px 10px', resize: 'vertical' }}
+              style={{ fontSize: '12.5px', padding: '10px 12px', resize: 'vertical', width: '100%', boxSizing: 'border-box' }}
               placeholder="Doubts, formulas, slips to revisit…"
               aria-label={`${chapter.name} notes`}
               value={draft}

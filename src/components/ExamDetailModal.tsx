@@ -125,7 +125,7 @@ export const ExamDetailModal: React.FC<ExamDetailModalProps> = ({
       <div
         className="sleek-card view-fade modal-sheet"
         style={{
-          maxWidth: '860px',
+          maxWidth: '1080px',
           background: 'rgba(12, 13, 16, 0.94)',
           border: '1px solid rgba(255, 255, 255, 0.1)',
           boxShadow: '0 28px 72px rgba(0, 0, 0, 0.7)',
@@ -344,8 +344,8 @@ export const ExamDetailModal: React.FC<ExamDetailModalProps> = ({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-              gap: '22px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gap: '24px',
             }}
           >
             {visibleSubjects.map((subject) => {

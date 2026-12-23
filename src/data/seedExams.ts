@@ -86,6 +86,82 @@ const CBSE_ENG = [
   'Memories of Childhood',
 ];
 
+const FULL_PHY = [
+  'Units and Measurements',
+  'Kinematics',
+  'Laws of Motion',
+  'Work, Energy and Power',
+  'Rigid Body Dynamics',
+  'Gravitation',
+  'Thermodynamics',
+  'Kinetic Theory of Gases',
+  'Waves',
+  'SHM',
+  'Electrostatics',
+  'Current Electricity',
+  'Magnetic Effects of Current',
+  'Magnetism',
+  'Electromagnetic Induction',
+  'Alternating Currents',
+  'Electromagnetic Waves',
+  'Optics',
+  'Modern Physics',
+];
+
+const FULL_CHEM = [
+  'Some Basic Concepts in Chemistry',
+  'Atomic Structure',
+  'Chemical Bonding and Molecular Structure',
+  'Chemical Thermodynamics',
+  'Solutions',
+  'Equilibrium',
+  'Redox Reactions',
+  'Electrochemistry',
+  'Chemical Kinetics',
+  'Periodic Table',
+  'p-Block Elements',
+  'd- and f-Block Elements',
+  'Coordination Compounds',
+  'Purification',
+  'GOC',
+  'Hydrocarbons',
+  'Biomolecules',
+  'Practical Chemistry',
+];
+
+const FULL_MATHS = [
+  'Sets',
+  'Relations and Functions',
+  'Complex Numbers',
+  'Quadratic Equations',
+  'Matrices',
+  'Determinants',
+  'Permutations and Combinations',
+  'Binomial Theorem',
+  'Sequence and Series',
+  'Limit, Continuity and Differentiability',
+  'Integral Calculus',
+  'Differential Equations',
+  'Coordinate Geometry',
+  'Three-Dimensional Geometry',
+  'Vector Algebra',
+  'Statistics',
+  'Probability',
+  'Trigonometry',
+];
+
+const JEE_MAIN_PHY = FULL_PHY;
+const JEE_MAIN_CHEM = FULL_CHEM;
+const JEE_MAIN_MATHS = FULL_MATHS;
+
+const JEE_ADV_PHY = FULL_PHY;
+const JEE_ADV_CHEM = FULL_CHEM;
+const JEE_ADV_MATHS = FULL_MATHS;
+
+const KCET_PHY = FULL_PHY;
+const KCET_CHEM = FULL_CHEM;
+const KCET_MATHS = FULL_MATHS;
+
 export const SEED_EXAMS: ExamEntry[] = [
   {
     id: 'jm-pt1-blr',
@@ -872,9 +948,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '13:00',
     venue: '13:00 - 17:00 · Bangalore Paper',
     portions: {
-      physics: list('kf1-p', ['FULL SYLLABUS']),
-      chemistry: list('kf1-c', ['FULL SYLLABUS']),
-      maths: list('kf1-m', ['FULL SYLLABUS']),
+      physics: list('kf1-p', KCET_PHY),
+      chemistry: list('kf1-c', KCET_CHEM),
+      maths: list('kf1-m', KCET_MATHS),
     },
   },
   {
@@ -947,9 +1023,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '15:00',
     venue: '15:00 - 18:00 · Bangalore Paper',
     portions: {
-      physics: list('jf1-p', ['FULL SYLLABUS']),
-      chemistry: list('jf1-c', ['FULL SYLLABUS']),
-      maths: list('jf1-m', ['FULL SYLLABUS']),
+      physics: list('jf1-p', JEE_MAIN_PHY),
+      chemistry: list('jf1-c', JEE_MAIN_CHEM),
+      maths: list('jf1-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -960,9 +1036,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '13:00',
     venue: '13:00 - 17:00 · Bangalore Paper',
     portions: {
-      physics: list('kf2-p', ['FULL SYLLABUS']),
-      chemistry: list('kf2-c', ['FULL SYLLABUS']),
-      maths: list('kf2-m', ['FULL SYLLABUS']),
+      physics: list('kf2-p', KCET_PHY),
+      chemistry: list('kf2-c', KCET_CHEM),
+      maths: list('kf2-m', KCET_MATHS),
     },
   },
   {
@@ -973,9 +1049,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '15:00',
     venue: '15:00 - 18:00 · Kota Paper',
     portions: {
-      physics: list('jk1-p', ['FULL SYLLABUS']),
-      chemistry: list('jk1-c', ['FULL SYLLABUS']),
-      maths: list('jk1-m', ['FULL SYLLABUS']),
+      physics: list('jk1-p', JEE_MAIN_PHY),
+      chemistry: list('jk1-c', JEE_MAIN_CHEM),
+      maths: list('jk1-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -986,9 +1062,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '15:00',
     venue: '15:00 - 18:00 · Bangalore Paper',
     portions: {
-      physics: list('jf2-p', ['FULL SYLLABUS']),
-      chemistry: list('jf2-c', ['FULL SYLLABUS']),
-      maths: list('jf2-m', ['FULL SYLLABUS']),
+      physics: list('jf2-p', JEE_MAIN_PHY),
+      chemistry: list('jf2-c', JEE_MAIN_CHEM),
+      maths: list('jf2-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -999,9 +1075,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '13:00',
     venue: '13:00 - 17:00 · Bangalore Paper',
     portions: {
-      physics: list('kf3-p', ['FULL SYLLABUS']),
-      chemistry: list('kf3-c', ['FULL SYLLABUS']),
-      maths: list('kf3-m', ['FULL SYLLABUS']),
+      physics: list('kf3-p', KCET_PHY),
+      chemistry: list('kf3-c', KCET_CHEM),
+      maths: list('kf3-m', KCET_MATHS),
     },
   },
   {
@@ -1012,9 +1088,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '09:00',
     venue: '09:00 - 12:00 · Kota Paper',
     portions: {
-      physics: list('aiot-p', ['FULL SYLLABUS']),
-      chemistry: list('aiot-c', ['FULL SYLLABUS']),
-      maths: list('aiot-m', ['FULL SYLLABUS']),
+      physics: list('aiot-p', JEE_MAIN_PHY),
+      chemistry: list('aiot-c', JEE_MAIN_CHEM),
+      maths: list('aiot-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -1025,9 +1101,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '13:00',
     venue: '13:00 - 17:00 · Bangalore Paper',
     portions: {
-      physics: list('kf4-p', ['FULL SYLLABUS']),
-      chemistry: list('kf4-c', ['FULL SYLLABUS']),
-      maths: list('kf4-m', ['FULL SYLLABUS']),
+      physics: list('kf4-p', KCET_PHY),
+      chemistry: list('kf4-c', KCET_CHEM),
+      maths: list('kf4-m', KCET_MATHS),
     },
   },
   {
@@ -1038,9 +1114,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '15:00',
     venue: '15:00 - 18:00 · Kota Paper',
     portions: {
-      physics: list('jk2-p', ['FULL SYLLABUS']),
-      chemistry: list('jk2-c', ['FULL SYLLABUS']),
-      maths: list('jk2-m', ['FULL SYLLABUS']),
+      physics: list('jk2-p', JEE_MAIN_PHY),
+      chemistry: list('jk2-c', JEE_MAIN_CHEM),
+      maths: list('jk2-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -1051,9 +1127,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '15:00',
     venue: '15:00 - 18:00 · Bangalore Paper',
     portions: {
-      physics: list('jf3-p', ['FULL SYLLABUS']),
-      chemistry: list('jf3-c', ['FULL SYLLABUS']),
-      maths: list('jf3-m', ['FULL SYLLABUS']),
+      physics: list('jf3-p', JEE_MAIN_PHY),
+      chemistry: list('jf3-c', JEE_MAIN_CHEM),
+      maths: list('jf3-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -1064,9 +1140,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '13:00',
     venue: '13:00 - 17:00 · Bangalore Paper',
     portions: {
-      physics: list('kf5-p', ['FULL SYLLABUS']),
-      chemistry: list('kf5-c', ['FULL SYLLABUS']),
-      maths: list('kf5-m', ['FULL SYLLABUS']),
+      physics: list('kf5-p', KCET_PHY),
+      chemistry: list('kf5-c', KCET_CHEM),
+      maths: list('kf5-m', KCET_MATHS),
     },
   },
   {
@@ -1077,9 +1153,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '09:00',
     venue: '09:00 - 12:00 · Kota Paper',
     portions: {
-      physics: list('jk3-p', ['FULL SYLLABUS']),
-      chemistry: list('jk3-c', ['FULL SYLLABUS']),
-      maths: list('jk3-m', ['FULL SYLLABUS']),
+      physics: list('jk3-p', JEE_MAIN_PHY),
+      chemistry: list('jk3-c', JEE_MAIN_CHEM),
+      maths: list('jk3-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -1090,9 +1166,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     time: '15:00',
     venue: '15:00 - 18:00 · Bangalore Paper',
     portions: {
-      physics: list('jf4-p', ['FULL SYLLABUS']),
-      chemistry: list('jf4-c', ['FULL SYLLABUS']),
-      maths: list('jf4-m', ['FULL SYLLABUS']),
+      physics: list('jf4-p', JEE_MAIN_PHY),
+      chemistry: list('jf4-c', JEE_MAIN_CHEM),
+      maths: list('jf4-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -1104,9 +1180,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     venue: '20–24 & 28 Jan 2027 · NTA',
     notes: 'Official NTA JEE Main Session 1 exam window.',
     portions: {
-      physics: list('jms1-p', ['FULL SYLLABUS']),
-      chemistry: list('jms1-c', ['FULL SYLLABUS']),
-      maths: list('jms1-m', ['FULL SYLLABUS']),
+      physics: list('jms1-p', JEE_MAIN_PHY),
+      chemistry: list('jms1-c', JEE_MAIN_CHEM),
+      maths: list('jms1-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -1195,9 +1271,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     venue: '02–07 Apr 2027 · NTA',
     notes: 'Official NTA JEE Main Session 2 exam window.',
     portions: {
-      physics: list('jms2-p', ['FULL SYLLABUS']),
-      chemistry: list('jms2-c', ['FULL SYLLABUS']),
-      maths: list('jms2-m', ['FULL SYLLABUS']),
+      physics: list('jms2-p', JEE_MAIN_PHY),
+      chemistry: list('jms2-c', JEE_MAIN_CHEM),
+      maths: list('jms2-m', JEE_MAIN_MATHS),
     },
   },
   {
@@ -1209,9 +1285,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     venue: 'Expected: 3rd–4th Week Apr 2027 · KEA',
     notes: 'Tentative window (KEA official dates pending).',
     portions: {
-      physics: list('kc27-p', ['FULL SYLLABUS']),
-      chemistry: list('kc27-c', ['FULL SYLLABUS']),
-      maths: list('kc27-m', ['FULL SYLLABUS']),
+      physics: list('kc27-p', KCET_PHY),
+      chemistry: list('kc27-c', KCET_CHEM),
+      maths: list('kc27-m', KCET_MATHS),
     },
   },
   {
@@ -1251,9 +1327,9 @@ export const SEED_EXAMS: ExamEntry[] = [
     venue: 'P1: 09:00-12:00 · P2: 14:30-17:30 · IIT Delhi',
     notes: 'Official IIT Delhi JEE Advanced 2027 exam date.',
     portions: {
-      physics: list('ja27-p', ['FULL SYLLABUS']),
-      chemistry: list('ja27-c', ['FULL SYLLABUS']),
-      maths: list('ja27-m', ['FULL SYLLABUS']),
+      physics: list('ja27-p', JEE_ADV_PHY),
+      chemistry: list('ja27-c', JEE_ADV_CHEM),
+      maths: list('ja27-m', JEE_ADV_MATHS),
     },
   },
   {

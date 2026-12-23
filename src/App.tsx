@@ -77,12 +77,69 @@ const FOCUS_MODE_ENABLED = false;
 const LEGACY_KEYS = ['jee_dates_v10', 'jee_dates_v9', 'jee_dates_v8', 'jee_dates_v7', 'jee_dates_v6', 'jee_dates_v5', 'jee_dates_v4', 'jee_dates_v3', 'jee_dates_v2', 'jee_dates_v1'];
 const CATEGORIES: Array<'ALL' | ExamCategory> = ['ALL', 'JEE', 'MOCK', 'KCET', 'PREBOARD', 'BOARD', 'DEADLINE'];
 
+function isOnlyFullSyllabus(list?: ChapterItem[]): boolean {
+  return Boolean(
+    list &&
+      list.length === 1 &&
+      list[0].name.trim().toLowerCase() === 'full syllabus'
+  );
+}
+
+const FULL_PORTION_EXAM_IDS = new Set([
+  'kcet-ft-01', 'kcet-ft-02', 'kcet-ft-03', 'kcet-ft-04', 'kcet-ft-05', 'kcet-2027',
+  'jm-ft-01', 'jm-ft-02-kota', 'jm-ft-03-blr', 'jm-aiot-kota', 'jm-ft-04-kota',
+  'jm-ft-05-blr', 'jm-ft-06-kota', 'jm-ft-07-blr', 'jee-main-s1-window', 'jee-main-s2-window',
+  'jee-adv-2027',
+]);
+
+function sameChapterNames(a?: ChapterItem[], b?: ChapterItem[]): boolean {
+  if (!a || !b || a.length !== b.length) return false;
+  return a.every((ch, i) => ch.name === b[i].name);
+}
+
+function upgradeFullSyllabusPortions(list: ExamEntry[]): { exams: ExamEntry[]; changed: boolean } {
+  const seedById = new Map(SEED_EXAMS.map((s) => [s.id, s]));
+  let changed = false;
+  const next = list.map((ex) => {
+    const seed = seedById.get(ex.id);
+    if (!seed) return ex;
+    const isFullExam = FULL_PORTION_EXAM_IDS.has(ex.id);
+    const subjects: SubjectKey[] = ['physics', 'chemistry', 'maths', 'cs', 'english'];
+    let exChanged = false;
+    const portions = { ...ex.portions };
+    for (const subj of subjects) {
+      const currentList = ex.portions[subj];
+      const seedList = seed.portions[subj];
+      if (!seedList || seedList.length === 0 || isOnlyFullSyllabus(seedList)) continue;
+      const shouldReplace =
+        isOnlyFullSyllabus(currentList) ||
+        (isFullExam && (subj === 'physics' || subj === 'chemistry' || subj === 'maths') && !sameChapterNames(currentList, seedList));
+      if (shouldReplace) {
+        const prevByName = new Map(
+          (currentList ?? []).map((ch) => [ch.name.trim().toLowerCase(), ch])
+        );
+        portions[subj] = seedList.map((ch) => {
+          const prev = prevByName.get(ch.name.trim().toLowerCase());
+          return prev ? { ...prev, id: ch.id, name: ch.name } : { ...ch };
+        });
+        exChanged = true;
+      }
+    }
+    if (!exChanged) return ex;
+    changed = true;
+    return { ...ex, portions };
+  });
+  return { exams: changed ? next : list, changed };
+}
+
 function loadInitialExams(): ExamEntry[] {
   try {
     const current = localStorage.getItem(STORAGE_KEY);
     if (current) {
       const parsed = JSON.parse(current);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return upgradeFullSyllabusPortions(parsed).exams;
+      }
     }
 
     // Preserve user's checked chapters from any previous storage version
@@ -384,10 +441,11 @@ export function App() {
         if (Array.isArray(data.exams) && data.updatedAt) {
           lastUpdatedAtRef.current = String(data.updatedAt);
           localStorage.setItem('jee_sync_updated_at', lastUpdatedAtRef.current);
-          setExams(data.exams);
+          const upgradedRemote = upgradeFullSyllabusPortions(data.exams);
+          setExams(upgradedRemote.exams);
           const remoteTodos = Array.isArray(data.todos) ? sanitizeTodos(data.todos) : [];
           const remoteSessions = sanitizeSessions(data.sessions);
-          let diverged = false;
+          let diverged = upgradedRemote.changed;
           if (Array.isArray(data.todos)) {
             const mergedTodos = mergeTodos(todosRef.current, remoteTodos);
             // If anything local wins (newer edit, local-only add, tombstone), the merged

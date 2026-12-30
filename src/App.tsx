@@ -89,8 +89,15 @@ const FULL_PORTION_EXAM_IDS = new Set([
   'kcet-ft-01', 'kcet-ft-02', 'kcet-ft-03', 'kcet-ft-04', 'kcet-ft-05', 'kcet-2027',
   'jm-ft-01', 'jm-ft-02-kota', 'jm-ft-03-blr', 'jm-aiot-kota', 'jm-ft-04-kota',
   'jm-ft-05-blr', 'jm-ft-06-kota', 'jm-ft-07-blr', 'jee-main-s1-window', 'jee-main-s2-window',
-  'jee-adv-2027',
+  'jee-adv-2027', 'bitsat-2027-s1', 'viteee-2027', 'bitsat-2027-s2',
 ]);
+
+// Map previous full-portion names to the new names so user progress is preserved during upgrade.
+const FULL_PORTION_PREV_NAMES: Record<string, string> = {
+  'rigid body dynamics': 'rotational motion',
+  'purification': 'purification and characterisation of organic compounds',
+  'goc': 'general organic chemistry',
+};
 
 function sameChapterNames(a?: ChapterItem[], b?: ChapterItem[]): boolean {
   if (!a || !b || a.length !== b.length) return false;
@@ -115,9 +122,13 @@ function upgradeFullSyllabusPortions(list: ExamEntry[]): { exams: ExamEntry[]; c
         isOnlyFullSyllabus(currentList) ||
         (isFullExam && (subj === 'physics' || subj === 'chemistry' || subj === 'maths') && !sameChapterNames(currentList, seedList));
       if (shouldReplace) {
-        const prevByName = new Map(
-          (currentList ?? []).map((ch) => [ch.name.trim().toLowerCase(), ch])
-        );
+        const prevByName = new Map<string, ChapterItem>();
+        for (const ch of currentList ?? []) {
+          const lower = ch.name.trim().toLowerCase();
+          prevByName.set(lower, ch);
+          const mapped = FULL_PORTION_PREV_NAMES[lower];
+          if (mapped && !prevByName.has(mapped)) prevByName.set(mapped, ch);
+        }
         portions[subj] = seedList.map((ch) => {
           const prev = prevByName.get(ch.name.trim().toLowerCase());
           return prev ? { ...prev, id: ch.id, name: ch.name } : { ...ch };

@@ -51,17 +51,17 @@ export const EveningReviewModal: React.FC<EveningReviewModalProps> = ({
 
   return (
     <div
-      className="modal-backdrop"
+      className="modal-backdrop modal-backdrop-in"
       style={{ zIndex: 75 }}
       onClick={onClose}
     >
       <div
-        className="sleek-card view-fade modal-sheet"
+        className="sleek-card modal-sheet modal-sheet-in"
         style={{
           maxWidth: '520px',
           background: 'rgba(12, 13, 16, 0.94)',
-          border: '1px solid rgba(255, 255, 255, 0.12)',
-          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.65)',
+          border: '1px solid var(--hairline-strong)',
+          boxShadow: 'var(--specular), var(--shadow-modal)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -71,7 +71,7 @@ export const EveningReviewModal: React.FC<EveningReviewModalProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '16px 22px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid var(--hairline)',
           }}
         >
           <span className="serif" style={{ fontSize: '24px', color: '#F4F4F5', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
@@ -92,7 +92,8 @@ export const EveningReviewModal: React.FC<EveningReviewModalProps> = ({
                 padding: '10px 12px',
                 borderRadius: '8px',
                 background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.06)',
+                border: '1px solid var(--hairline)',
+                boxShadow: 'var(--specular)',
               }}
             >
               Today: {sessionStats.todaySessions} {sessionStats.todaySessions === 1 ? 'session' : 'sessions'} ·{' '}
@@ -132,7 +133,8 @@ export const EveningReviewModal: React.FC<EveningReviewModalProps> = ({
                 padding: '12px 14px',
                 borderRadius: '10px',
                 background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.06)',
+                border: '1px solid var(--hairline)',
+                boxShadow: 'var(--specular)',
               }}
             >
               <span style={{ fontSize: '13px', color: '#D4D4D8' }}>
@@ -164,9 +166,12 @@ export const EveningReviewModal: React.FC<EveningReviewModalProps> = ({
                       textAlign: 'left',
                       padding: '10px 12px',
                       borderRadius: '8px',
-                      border: '1px solid rgba(255,255,255,0.08)',
+                      border: '1px solid var(--hairline)',
                       background: 'rgba(255,255,255,0.02)',
                       color: '#F4F4F5',
+                      boxShadow: 'var(--specular)',
+                      transition:
+                        'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring), box-shadow 0.24s var(--ease-out-expo)',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',

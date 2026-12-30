@@ -118,17 +118,17 @@ export const ExamDetailModal: React.FC<ExamDetailModalProps> = ({
 
   return (
     <div
-      className="modal-backdrop"
+      className="modal-backdrop modal-backdrop-in"
       style={{ zIndex: 50 }}
       onClick={onClose}
     >
       <div
-        className="sleek-card view-fade modal-sheet"
+        className="sleek-card modal-sheet modal-sheet-in"
         style={{
           maxWidth: '1080px',
           background: 'rgba(12, 13, 16, 0.94)',
-          border: '1px solid rgba(255, 255, 255, 0.1)',
-          boxShadow: '0 28px 72px rgba(0, 0, 0, 0.7)',
+          border: '1px solid var(--hairline-strong)',
+          boxShadow: 'var(--specular), var(--shadow-modal)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -272,7 +272,7 @@ export const ExamDetailModal: React.FC<ExamDetailModalProps> = ({
                   width: `${stats.pct}%`,
                   background: meta.color,
                   borderRadius: '999px',
-                  transition: 'width 0.3s cubic-bezier(0.22, 1, 0.36, 1)',
+                  transition: 'width 0.6s var(--ease-out-expo)',
                 }}
               />
             </div>

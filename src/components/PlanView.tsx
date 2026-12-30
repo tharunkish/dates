@@ -7,7 +7,6 @@ import {
   CalendarDays,
   Check,
   ChevronDown,
-  ChevronUp,
   Eraser,
   GripVertical,
   Play,
@@ -591,12 +590,14 @@ export const PlanView = ({
             marginLeft: 'auto',
           }}
         >
-          <StagePill
-            stage={item.stage}
-            compact
-            arrow
-            onClick={() => onSetChapterStage(item.chapterKey, stageNext)}
-          />
+          <span key={item.stage} className="stage-pop" style={{ display: 'inline-flex' }}>
+            <StagePill
+              stage={item.stage}
+              compact
+              arrow
+              onClick={() => onSetChapterStage(item.chapterKey, stageNext)}
+            />
+          </span>
           <button
             type="button"
             aria-label={isActive ? `${item.chapterName} in session` : `Start session: ${item.chapterName}`}
@@ -736,7 +737,8 @@ export const PlanView = ({
     return (
       <section
         key={day.date}
-        className={`plan-day-lane plan-drop-zone${isOver ? ' plan-drop-zone--active' : ''}`}
+        className={`stagger-item plan-day-lane plan-drop-zone${isOver ? ' plan-drop-zone--active' : ''}`}
+        style={{ ['--i' as string]: day.offset } as CSSProperties}
         onDragOver={(e) => handleZoneDragOver(e, day.date, day.items.length)}
         onDragLeave={(e) => handleZoneDragLeave(e, day.date)}
         onDrop={(e) => handleZoneDrop(e, day.date, day.items.length)}
@@ -922,7 +924,9 @@ export const PlanView = ({
                     cursor: isSelected ? 'pointer' : 'grab',
                     flexShrink: 0,
                     whiteSpace: 'nowrap',
-                    boxShadow: isSelected ? `0 0 0 1px ${meta.color}40` : 'none',
+                    boxShadow: isSelected ? `var(--specular), 0 0 0 1px ${meta.color}40` : 'var(--specular)',
+                    transition:
+                      'background-color 260ms var(--ease-out-expo), border-color 260ms var(--ease-out-expo), color 220ms ease, box-shadow 260ms var(--ease-out-expo), transform 220ms var(--ease-spring)',
                   }}
                 >
                   <span
@@ -1057,27 +1061,33 @@ export const PlanView = ({
                   ({plan.unscheduled.length})
                 </span>
               </span>
-              {unscheduledOpen ? (
-                <ChevronUp size={15} color="#71717A" />
-              ) : (
-                <ChevronDown size={15} color="#71717A" />
-              )}
+              <ChevronDown
+                size={15}
+                color="#71717A"
+                style={{
+                  transition: 'transform 260ms var(--ease-out-expo)',
+                  transform: unscheduledOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                  flexShrink: 0,
+                }}
+              />
             </button>
-            {unscheduledOpen && (
-              <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '6px', marginTop: '8px', minWidth: 0 }}>
-                {plan.unscheduled.length === 0 ? (
-                  <span className="mono" style={{ fontSize: '11px', color: '#52525B', padding: '6px 2px' }}>
-                    Nothing parked — drag a chapter here to unschedule it.
-                  </span>
-                ) : (
-                  renderExamGroups(
-                    plan.unscheduled,
-                    undefined,
-                    drag !== null && insertDisplayIndex(undefined) === plan.unscheduled.length
-                  )
-                )}
+            <div className="accordion" data-open={unscheduledOpen}>
+              <div className="accordion-inner">
+                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '6px', marginTop: '8px', minWidth: 0 }}>
+                  {plan.unscheduled.length === 0 ? (
+                    <span className="mono" style={{ fontSize: '11px', color: '#52525B', padding: '6px 2px' }}>
+                      Nothing parked — drag a chapter here to unschedule it.
+                    </span>
+                  ) : (
+                    renderExamGroups(
+                      plan.unscheduled,
+                      undefined,
+                      drag !== null && insertDisplayIndex(undefined) === plan.unscheduled.length
+                    )
+                  )}
+                </div>
               </div>
-            )}
+            </div>
           </section>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '10px', minWidth: 0 }}>
@@ -1099,7 +1109,7 @@ export const PlanView = ({
 
       <section
         className="sleek-card"
-        style={{ padding: '12px 14px', borderRadius: '10px', display: 'grid', gap: effortOpen ? '12px' : 0 }}
+        style={{ padding: '12px 14px', borderRadius: '10px', display: 'grid', gap: 0 }}
       >
         <button
           type="button"
@@ -1127,10 +1137,19 @@ export const PlanView = ({
             </span>{' '}
             · {stats.todayQuestions} Qs · {stats.streakDays}d streak
           </span>
-          {effortOpen ? <ChevronUp size={15} color="#71717A" /> : <ChevronDown size={15} color="#71717A" />}
+          <ChevronDown
+            size={15}
+            color="#71717A"
+            style={{
+              transition: 'transform 260ms var(--ease-out-expo)',
+              transform: effortOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+              flexShrink: 0,
+            }}
+          />
         </button>
-        {effortOpen && (
-          <div style={{ display: 'grid', gap: '12px' }}>
+        <div className="accordion" data-open={effortOpen}>
+          <div className="accordion-inner">
+          <div style={{ display: 'grid', gap: '12px', paddingTop: effortOpen ? '12px' : 0 }}>
             {sessions.length === 0 ? (
               <p style={{ margin: 0, fontSize: '12.5px', color: '#71717A', lineHeight: 1.55 }}>
                 No sessions logged yet — start a chapter above to log time and questions.
@@ -1241,7 +1260,8 @@ export const PlanView = ({
               </>
             )}
           </div>
-        )}
+          </div>
+        </div>
       </section>
 
       {moveState && (

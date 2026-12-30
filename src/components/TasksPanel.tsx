@@ -68,6 +68,8 @@ export const TasksPanel: React.FC<TasksPanelProps> = ({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState('');
   const [showDone, setShowDone] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [inputFocused, setInputFocused] = useState(false);
   const editCancelledRef = useRef(false);
   const editCommittedRef = useRef(false);
 
@@ -131,9 +133,34 @@ export const TasksPanel: React.FC<TasksPanelProps> = ({
       onClick={() => onToggle(t.id)}
       aria-label={doneVisual ? `Mark task as not done: ${t.text}` : `Mark task as done: ${t.text}`}
       aria-pressed={t.done}
-      style={{ ...iconBtnStyle, width: hit, height: hit }}
+      style={{
+        ...iconBtnStyle,
+        width: hit,
+        height: hit,
+        transition: 'transform 180ms var(--ease-spring)',
+      }}
+      onMouseDown={(e) => {
+        e.currentTarget.style.transform = 'scale(0.94)';
+      }}
+      onMouseUp={(e) => {
+        e.currentTarget.style.transform = '';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = '';
+      }}
+      onTouchStart={(e) => {
+        e.currentTarget.style.transform = 'scale(0.94)';
+      }}
+      onTouchEnd={(e) => {
+        e.currentTarget.style.transform = '';
+      }}
+      onTouchCancel={(e) => {
+        e.currentTarget.style.transform = '';
+      }}
     >
       <span
+        key={String(doneVisual)}
+        className="stage-pop"
         style={{
           width: `${boxSize}px`,
           height: `${boxSize}px`,
@@ -145,6 +172,9 @@ export const TasksPanel: React.FC<TasksPanelProps> = ({
           display: 'inline-flex',
           alignItems: 'center',
           justifyContent: 'center',
+          boxShadow: doneVisual ? 'var(--specular)' : undefined,
+          transition:
+            'background-color 240ms var(--ease-out-expo), border-color 240ms var(--ease-out-expo)',
         }}
       >
         {doneVisual ? '\u2713' : ''}
@@ -189,19 +219,33 @@ export const TasksPanel: React.FC<TasksPanelProps> = ({
         )}
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <form
+        onSubmit={handleSubmit}
+        style={{
+          borderRadius: '9px',
+          background: 'var(--surface-2)',
+          border: `1px solid ${inputFocused ? 'var(--hairline-strong)' : 'var(--hairline)'}`,
+          boxShadow: 'var(--specular), inset 0 1px 2px rgba(0, 0, 0, 0.45)',
+          transition:
+            'border-color 220ms var(--ease-out-expo), background-color 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo)',
+        }}
+      >
         <input
           className="sleek-input"
           style={{
             padding: compact ? '7px 10px' : '10px 12px',
             fontSize: compact ? '12.5px' : '16px',
             minHeight: compact ? undefined : '44px',
-            background: 'rgba(255,255,255,0.03)',
+            background: 'transparent',
+            border: 'none',
+            boxShadow: 'none',
           }}
           placeholder="New task"
           aria-label="New task"
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          onFocus={() => setInputFocused(true)}
+          onBlur={() => setInputFocused(false)}
         />
       </form>
 
@@ -212,17 +256,31 @@ export const TasksPanel: React.FC<TasksPanelProps> = ({
           </div>
         )}
 
-        {activeTodos.map((t) => (
+        {activeTodos.map((t, index) => (
           <div
             key={t.id}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '2px',
-              padding: '2px 2px',
-              borderRadius: '6px',
-              background: t.pinned ? 'rgba(251, 146, 60, 0.05)' : 'transparent',
-            }}
+            className="stagger-item"
+            style={
+              {
+                ['--i' as string]: index,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2px',
+                padding: '2px 2px',
+                borderRadius: '6px',
+                border: '1px solid transparent',
+                background:
+                  t.pinned
+                    ? 'rgba(251, 146, 60, 0.05)'
+                    : hoveredId === t.id
+                      ? 'rgba(255,255,255,0.03)'
+                      : 'transparent',
+                transition:
+                  'background-color 220ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo)',
+              } as React.CSSProperties
+            }
+            onMouseEnter={() => setHoveredId(t.id)}
+            onMouseLeave={() => setHoveredId(null)}
           >
             {renderCheckbox(t, false)}
 
@@ -353,15 +411,24 @@ export const TasksPanel: React.FC<TasksPanelProps> = ({
 
             {showDone && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginTop: '4px' }}>
-                {doneTodos.map((t) => (
+                {doneTodos.map((t, index) => (
                   <div
                     key={t.id}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '2px',
-                      padding: '2px',
-                    }}
+                    className="stagger-item"
+                    style={
+                      {
+                        ['--i' as string]: activeTodos.length + index,
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '2px',
+                        padding: '2px',
+                        opacity: 0.78,
+                        transition:
+                          'opacity 260ms var(--ease-out-expo), background-color 220ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo)',
+                      } as React.CSSProperties
+                    }
+                    onMouseEnter={() => setHoveredId(t.id)}
+                    onMouseLeave={() => setHoveredId(null)}
                   >
                     {renderCheckbox(t, true)}
                     <span
@@ -371,7 +438,9 @@ export const TasksPanel: React.FC<TasksPanelProps> = ({
                         fontSize: '12px',
                         color: '#71717A',
                         textDecoration: 'line-through',
+                        textDecorationColor: 'rgba(113, 113, 122, 0.55)',
                         wordBreak: 'break-word',
+                        transition: 'color 260ms var(--ease-out-expo)',
                       }}
                     >
                       {renderTextWithTags(t.text)}

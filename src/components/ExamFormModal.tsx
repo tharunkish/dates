@@ -88,17 +88,17 @@ export const ExamFormModal: React.FC<ExamFormModalProps> = ({ initial, onClose, 
 
   return (
     <div
-      className="modal-backdrop"
+      className="modal-backdrop modal-backdrop-in"
       style={{ zIndex: 60 }}
       onClick={onClose}
     >
       <div
-        className="sleek-card view-fade modal-sheet"
+        className="sleek-card modal-sheet modal-sheet-in"
         style={{
           maxWidth: '720px',
           background: 'rgba(12, 13, 16, 0.92)',
-          border: '1px solid rgba(255, 255, 255, 0.12)',
-          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.65)',
+          border: '1px solid var(--hairline-strong)',
+          boxShadow: 'var(--specular), var(--shadow-modal)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -109,7 +109,7 @@ export const ExamFormModal: React.FC<ExamFormModalProps> = ({ initial, onClose, 
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '16px 22px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid var(--hairline)',
           }}
         >
           <span className="serif" style={{ fontSize: '22px', color: '#F4F4F5' }}>
@@ -154,6 +154,7 @@ export const ExamFormModal: React.FC<ExamFormModalProps> = ({ initial, onClose, 
                   <button
                     key={c}
                     type="button"
+                    className={active ? 'stage-pop' : undefined}
                     onClick={() => setCategory(c)}
                     style={{
                       padding: '6px 12px',
@@ -161,10 +162,12 @@ export const ExamFormModal: React.FC<ExamFormModalProps> = ({ initial, onClose, 
                       fontSize: '12px',
                       fontWeight: 600,
                       cursor: 'pointer',
-                      border: `1px solid ${active ? meta.color : 'rgba(255,255,255,0.08)'}`,
+                      border: `1px solid ${active ? meta.color : 'var(--hairline)'}`,
                       background: active ? meta.bg : 'rgba(255,255,255,0.03)',
                       color: active ? meta.color : '#A1A1AA',
-                      transition: 'all 0.14s ease',
+                      boxShadow: active ? 'var(--specular)' : undefined,
+                      transition:
+                        'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring), box-shadow 0.24s var(--ease-out-expo)',
                     }}
                   >
                     {meta.label}
@@ -306,7 +309,7 @@ export const ExamFormModal: React.FC<ExamFormModalProps> = ({ initial, onClose, 
               justifyContent: 'flex-end',
               gap: '10px',
               paddingTop: '8px',
-              borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+              borderTop: '1px solid var(--hairline)',
             }}
           >
             <button type="button" className="sleek-btn" onClick={onClose}>

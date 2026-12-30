@@ -27,6 +27,7 @@ interface ExamCardProps {
   isKeyboardFocused: boolean;
   isSameDayAsPrev: boolean;
   isSameDayAsNext: boolean;
+  index?: number;
   onOpen: () => void;
   onSetStage: (subject: SubjectKey, chapterId: string, stage: ChapterStage) => void;
 }
@@ -57,6 +58,9 @@ function Chip({
         color,
         border: `1px solid ${border}`,
         whiteSpace: 'nowrap',
+        boxShadow: 'var(--specular)',
+        transition:
+          'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring)',
       }}
     >
       {children}
@@ -99,6 +103,7 @@ function ReadinessRing({
             strokeLinecap="round"
             strokeDasharray={c}
             strokeDashoffset={c * (1 - Math.max(0, Math.min(100, pct)) / 100)}
+            style={{ transition: 'stroke-dashoffset 0.6s var(--ease-out-expo)' }}
           />
         </svg>
         <span
@@ -131,6 +136,7 @@ export const ExamCard: React.FC<ExamCardProps> = ({
   isKeyboardFocused,
   isSameDayAsPrev,
   isSameDayAsNext,
+  index,
   onOpen,
   onSetStage,
 }) => {
@@ -161,7 +167,7 @@ export const ExamCard: React.FC<ExamCardProps> = ({
       style={{
         fontSize: '11.5px',
         fontWeight: 600,
-        padding: '2px 8px',
+        padding: '1px 7px',
         borderRadius: '6px',
         background: cd.isPast
           ? 'rgba(255,255,255,0.04)'
@@ -169,6 +175,10 @@ export const ExamCard: React.FC<ExamCardProps> = ({
           ? 'rgba(248, 113, 113, 0.15)'
           : 'rgba(255, 255, 255, 0.05)',
         color: cd.isPast ? '#71717A' : isUrgent ? '#F87171' : '#A1A1AA',
+        border: '1px solid var(--hairline)',
+        boxShadow: 'var(--specular)',
+        transition:
+          'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), color 0.22s var(--ease-out-expo), transform 0.22s var(--ease-spring)',
       }}
     >
       {cd.badge}
@@ -212,6 +222,8 @@ export const ExamCard: React.FC<ExamCardProps> = ({
             padding: 0,
             flex: 1,
             minWidth: 0,
+            transition:
+              'color 0.22s var(--ease-out-expo), transform 0.22s var(--ease-spring), opacity 0.18s var(--ease-out-expo)',
           }}
         >
           {chap.name}
@@ -223,13 +235,18 @@ export const ExamCard: React.FC<ExamCardProps> = ({
 
   return (
     <div
-      className="timeline-row"
+      className="timeline-row stagger-item"
       onClick={onOpen}
       style={{
         opacity: cd.isPast ? 0.8 : 1,
         outline: isKeyboardFocused ? '1px solid rgba(255,255,255,0.35)' : 'none',
         background: isKeyboardFocused ? 'rgba(255,255,255,0.04)' : undefined,
-      }}
+        transition:
+          'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), outline-color 0.24s var(--ease-out-expo)',
+        boxShadow: isKeyboardFocused ? 'var(--specular)' : undefined,
+        animationFillMode: 'backwards',
+        ['--i' as string]: index ?? 0,
+      } as React.CSSProperties}
     >
       {/* Date Column (Fixed 84px, same-day connector) */}
       <div style={{ position: 'relative' }}>
@@ -270,6 +287,9 @@ export const ExamCard: React.FC<ExamCardProps> = ({
             padding: '2px 7px',
             fontSize: '11px',
             fontWeight: 600,
+            boxShadow: 'var(--specular)',
+            transition:
+              'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring)',
           }}
         >
           {meta.label}
@@ -380,7 +400,8 @@ export const ExamCard: React.FC<ExamCardProps> = ({
                             width: `${row.pct}%`,
                             background: subjectMeta.color,
                             borderRadius: '999px',
-                            transition: 'width 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+                            boxShadow: 'var(--specular)',
+                            transition: 'width 0.6s var(--ease-out-expo)',
                           }}
                         />
                       </div>
@@ -442,8 +463,11 @@ export const ExamCard: React.FC<ExamCardProps> = ({
                     padding: '2px 8px',
                     borderRadius: '5px',
                     background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    border: '1px solid var(--hairline)',
                     color: '#A1A1AA',
+                    boxShadow: 'var(--specular)',
+                    transition:
+                      'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring)',
                   }}
                 >
                   Full syllabus
@@ -549,15 +573,19 @@ export const ExamCard: React.FC<ExamCardProps> = ({
             {/* Next-action strip */}
             {!cd.isPast && !isFullSyllabus && insights.next && (
               <div
+                className="sleek-card"
                 style={{
                   background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
+                  border: '1px solid var(--hairline)',
                   borderRadius: '8px',
                   padding: '7px 10px',
                   display: 'flex',
                   flexWrap: 'wrap',
                   alignItems: 'center',
                   gap: '8px',
+                  boxShadow: 'var(--specular)',
+                  transition:
+                    'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-out-expo)',
                 }}
               >
                 <span
@@ -568,10 +596,13 @@ export const ExamCard: React.FC<ExamCardProps> = ({
                     letterSpacing: '0.06em',
                     color: SUBJECT_META[insights.next.subject].color,
                     background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.08)',
+                    border: '1px solid var(--hairline)',
                     borderRadius: '5px',
                     padding: '2px 6px',
                     whiteSpace: 'nowrap',
+                    boxShadow: 'var(--specular)',
+                    transition:
+                      'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring)',
                   }}
                 >
                   {SUBJECT_LABELS[insights.next.subject]}
@@ -622,7 +653,7 @@ export const ExamCard: React.FC<ExamCardProps> = ({
                   size={12}
                   style={{
                     transform: showSyllabus ? 'rotate(180deg)' : 'rotate(0deg)',
-                    transition: 'transform 0.16s ease',
+                    transition: 'transform 0.22s var(--ease-spring)',
                   }}
                 />
               </button>
@@ -631,14 +662,18 @@ export const ExamCard: React.FC<ExamCardProps> = ({
             {/* Expanded syllabus */}
             {showSyllabus && !isFullSyllabus && (
               <div
+                className="sleek-card"
                 style={{
                   background: 'rgba(255, 255, 255, 0.02)',
-                  border: '1px solid rgba(255, 255, 255, 0.06)',
+                  border: '1px solid var(--hairline)',
                   borderRadius: '8px',
                   padding: '12px',
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
                   gap: '16px',
+                  boxShadow: 'var(--specular)',
+                  transition:
+                    'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-out-expo)',
                 }}
                 onClick={stop}
               >

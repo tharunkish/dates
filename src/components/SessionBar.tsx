@@ -107,7 +107,7 @@ export const SessionBar: React.FC<SessionBarProps> = ({
       <div
         role="region"
         aria-label={`Active study session: ${active.chapterName}`}
-        className="sleek-card sessionbar-pill"
+        className="sleek-card session-pill-in sessionbar-pill"
         style={{
           position: 'fixed',
           right: '16px',
@@ -118,9 +118,9 @@ export const SessionBar: React.FC<SessionBarProps> = ({
           padding: '10px 12px 12px',
           background: 'rgba(12, 13, 17, 0.94)',
           backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(255,255,255,0.12)',
+          border: '1px solid var(--hairline-strong)',
           borderRadius: '999px',
-          boxShadow: '0 16px 40px rgba(0,0,0,0.55)',
+          boxShadow: 'var(--specular), 0 16px 40px rgba(0,0,0,0.55)',
           overflow: 'hidden',
           display: expanded || finishOpen ? 'none' : 'block',
         }}
@@ -249,7 +249,7 @@ export const SessionBar: React.FC<SessionBarProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label={`Focus: ${active.chapterName}`}
-          className="view-fade"
+          className="session-overlay-in"
           style={{
             position: 'fixed',
             inset: 0,
@@ -261,11 +261,15 @@ export const SessionBar: React.FC<SessionBarProps> = ({
         >
           <div
             aria-hidden="true"
+            className={isPaused ? undefined : 'clock-breathe'}
             style={{
               position: 'absolute',
               inset: 0,
               pointerEvents: 'none',
               background: `radial-gradient(ellipse 70% 50% at 50% 38%, ${subjectMeta.color}14 0%, transparent 70%)`,
+              opacity: isPaused ? 0.32 : 1,
+              transition: 'opacity 420ms var(--ease-out-expo)',
+              willChange: 'opacity, transform',
             }}
           />
           <div
@@ -372,18 +376,21 @@ export const SessionBar: React.FC<SessionBarProps> = ({
                     const activePreset = isActivePreset(p.mode, p.durationSeconds);
                     return (
                       <button
-                        key={p.label}
+                        key={`${p.label}${activePreset ? ':on' : ''}`}
                         type="button"
-                        className="sleek-btn mono"
+                        className={`sleek-btn mono${activePreset ? ' stage-pop' : ''}`}
                         aria-pressed={activePreset}
                         onClick={() => handlePreset(p.mode, p.durationSeconds)}
                         style={{
                           padding: '7px 14px',
                           fontSize: '12px',
                           borderRadius: '999px',
-                          borderColor: activePreset ? subjectMeta.color : undefined,
+                          borderColor: activePreset ? subjectMeta.color : 'var(--hairline)',
                           color: activePreset ? subjectMeta.color : '#A1A1AA',
                           background: activePreset ? 'rgba(255,255,255,0.06)' : undefined,
+                          boxShadow: activePreset ? 'var(--specular)' : undefined,
+                          transition:
+                            'background-color 220ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo), color 200ms var(--ease-out-expo), transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-out-expo)',
                         }}
                       >
                         {p.label}
@@ -451,7 +458,7 @@ export const SessionBar: React.FC<SessionBarProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Finish session"
-          className="view-fade"
+          className="modal-backdrop-in"
           style={{
             position: 'fixed',
             inset: 0,
@@ -465,17 +472,18 @@ export const SessionBar: React.FC<SessionBarProps> = ({
           onClick={closeFinish}
         >
           <div
-            className="sleek-card"
+            className="sleek-card modal-sheet-in"
             onClick={(e) => e.stopPropagation()}
             style={{
               width: 'min(480px, 100vw)',
               maxHeight: '92dvh',
               overflowY: 'auto',
               background: 'rgba(16, 17, 21, 0.98)',
-              border: '1px solid rgba(255,255,255,0.12)',
+              border: '1px solid var(--hairline-strong)',
+              borderBottom: 'none',
               borderRadius: '20px 20px 0 0',
               padding: '14px 20px calc(22px + env(safe-area-inset-bottom))',
-              boxShadow: '0 -18px 50px rgba(0,0,0,0.6)',
+              boxShadow: 'var(--specular), var(--shadow-modal), 0 -18px 50px rgba(0,0,0,0.6)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px' }}>
@@ -565,7 +573,15 @@ export const SessionBar: React.FC<SessionBarProps> = ({
                   key={n}
                   type="button"
                   className="sleek-btn mono"
-                  style={{ padding: '6px 13px', fontSize: '12px', borderRadius: '999px' }}
+                  style={{
+                    padding: '6px 13px',
+                    fontSize: '12px',
+                    borderRadius: '999px',
+                    borderColor: 'var(--hairline)',
+                    boxShadow: 'var(--specular)',
+                    transition:
+                      'background-color 220ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo), color 200ms var(--ease-out-expo), transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-out-expo)',
+                  }}
                   onClick={() => addQuestions(n)}
                 >
                   +{n}
@@ -574,7 +590,15 @@ export const SessionBar: React.FC<SessionBarProps> = ({
               <button
                 type="button"
                 className="sleek-btn"
-                style={{ padding: '6px 13px', fontSize: '12px', borderRadius: '999px' }}
+                style={{
+                  padding: '6px 13px',
+                  fontSize: '12px',
+                  borderRadius: '999px',
+                  borderColor: 'var(--hairline)',
+                  boxShadow: 'var(--specular)',
+                  transition:
+                    'background-color 220ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo), color 200ms var(--ease-out-expo), transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-out-expo)',
+                }}
                 disabled={questionsInput === ''}
                 onClick={clearQuestions}
               >

@@ -1640,6 +1640,7 @@ export function App() {
             {(['timeline', 'calendar', 'plan', 'scores'] as const).map((mode) => (
               <button
                 key={mode}
+                className="nav-pill-active"
                 onClick={() => setViewMode(mode)}
                 style={{
                   padding: '5px 11px',
@@ -1802,6 +1803,7 @@ export function App() {
         )}
 
         {/* Month-Grouped Agenda, Plan View, Calendar View, or Scores View */}
+        <div key={isMobile ? mobileTab : viewMode} className="view-fade" style={{ minWidth: 0 }}>
         {(isMobile ? mobileTab === 'scores' : viewMode === 'scores') ? (
           <Suspense fallback={null}>
             <ScoreTrendView exams={exams} onSelectExam={(id) => setSelectedId(id)} />
@@ -1907,6 +1909,7 @@ export function App() {
                     return (
                       <ExamCard
                         key={exam.id}
+                        index={idx}
                         exam={exam}
                         now={now}
                         isMobile={isMobile}
@@ -1928,6 +1931,7 @@ export function App() {
             
     </div>
         )}
+        </div>
         </>
         )}
       </main>
@@ -1978,6 +1982,7 @@ export function App() {
               return (
                 <button
                   key={tab.id}
+                  className="nav-pill-active"
                   onClick={() => setMobileTab(tab.id)}
                   style={{
                     padding: '10px 11px',

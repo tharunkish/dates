@@ -66,7 +66,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   ).padStart(2, '0')}`;
 
   return (
-    <div className="calendar-wrap">
+    <div className="calendar-wrap view-fade">
       {/* Month Header */}
       <div
         style={{
@@ -111,7 +111,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(7, 1fr)',
-          borderBottom: '1px solid rgba(255,255,255,0.08)',
+          borderBottom: '1px solid var(--hairline)',
           paddingBottom: '8px',
           marginBottom: '4px',
         }}
@@ -164,9 +164,13 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     ? 'rgba(255, 255, 255, 0.05)'
                     : 'rgba(255, 255, 255, 0.02)',
                   border: isSelectedDay
-                    ? '1px solid rgba(255, 255, 255, 0.35)'
-                    : '1px solid rgba(255, 255, 255, 0.05)',
+                    ? '1px solid var(--hairline-strong)'
+                    : isToday
+                    ? '1px solid var(--hairline)'
+                    : '1px solid var(--hairline)',
                   borderTop: isToday ? '2px solid #F4F4F5' : undefined,
+                  boxShadow: isSelectedDay ? 'var(--specular), var(--shadow-card)' : isToday ? 'var(--specular)' : undefined,
+                  transform: isSelectedDay ? 'translateY(-1px) scale(1.02)' : 'translateY(0) scale(1)',
                   opacity: isPastDay && !isSelectedDay ? 0.45 : 1,
                   display: 'flex',
                   flexDirection: 'column',
@@ -174,6 +178,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   justifyContent: 'space-between',
                   gap: '5px',
                   cursor: 'pointer',
+                  transition:
+                    'transform 0.32s var(--ease-spring), border-color 0.28s var(--ease-out-expo), background-color 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo), opacity 0.28s var(--ease-out-expo)',
                 }}
               >
                 <span
@@ -215,12 +221,15 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 padding: '6px',
                 borderRadius: '8px',
                 background: isToday ? 'rgba(255, 255, 255, 0.05)' : 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.05)',
-                borderTop: isToday ? '2px solid #F4F4F5' : '1px solid rgba(255, 255, 255, 0.05)',
+                border: '1px solid var(--hairline)',
+                borderTop: isToday ? '2px solid #F4F4F5' : '1px solid var(--hairline)',
+                boxShadow: isToday ? 'var(--specular), var(--shadow-card)' : 'var(--specular)',
                 opacity: isPastDay ? 0.45 : 1,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '5px',
+                transition:
+                  'transform 0.32s var(--ease-spring), border-color 0.28s var(--ease-out-expo), background-color 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo), opacity 0.28s var(--ease-out-expo)',
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -278,7 +287,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         gap: '5px',
                         cursor: 'pointer',
                         overflow: 'hidden',
-                        transition: 'transform 0.12s ease, border-color 0.12s ease',
+                        boxShadow: 'var(--specular)',
+                        transition:
+                          'transform 0.32s var(--ease-spring), border-color 0.28s var(--ease-out-expo), background-color 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo)',
                       }}
                       title={`${ex.title}${ex.time ? ` (${ex.time})` : ''}`}
                     >
@@ -367,26 +378,44 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           {(examsByDate.get(selectedDayStr) ?? []).length === 0 ? (
             <div style={{ fontSize: '12.5px', color: '#71717A' }}>No exams scheduled on this day.</div>
           ) : (
-            (examsByDate.get(selectedDayStr) ?? []).map((ex) => {
+            (examsByDate.get(selectedDayStr) ?? []).map((ex, idx) => {
               const meta = getExamMeta(ex);
               return (
                 <button
                   key={ex.id}
+                  className="stagger-item"
                   onClick={() => onSelectExam(ex.id)}
-                  style={{
-                    width: '100%',
-                    textAlign: 'left',
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    border: `1px solid ${meta.border}`,
-                    background: meta.bg,
-                    color: '#F4F4F5',
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    gap: '10px',
-                    cursor: 'pointer',
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-1px)';
+                    e.currentTarget.style.boxShadow = 'var(--specular), var(--shadow-card)';
+                    e.currentTarget.style.borderColor = 'var(--hairline-strong)';
                   }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = 'var(--specular)';
+                    e.currentTarget.style.borderColor = meta.border;
+                  }}
+                  style={
+                    {
+                      width: '100%',
+                      textAlign: 'left',
+                      padding: '10px 12px',
+                      borderRadius: '8px',
+                      border: `1px solid ${meta.border}`,
+                      background: meta.bg,
+                      color: '#F4F4F5',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '10px',
+                      cursor: 'pointer',
+                      boxShadow: 'var(--specular)',
+                      animationFillMode: 'backwards',
+                      ['--i' as string]: idx,
+                      transition:
+                        'transform 0.32s var(--ease-spring), border-color 0.28s var(--ease-out-expo), background-color 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo)',
+                    } as React.CSSProperties
+                  }
                 >
                   <span style={{ fontSize: '13.5px', fontWeight: 600 }}>{ex.title}</span>
                   {ex.time && (

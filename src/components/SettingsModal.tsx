@@ -37,17 +37,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   return (
     <div
-      className="modal-backdrop"
+      className="modal-backdrop modal-backdrop-in"
       style={{ zIndex: 70 }}
       onClick={onClose}
     >
       <div
-        className="sleek-card view-fade modal-sheet"
+        className="sleek-card modal-sheet modal-sheet-in"
         style={{
           maxWidth: '500px',
           background: 'rgba(12, 13, 16, 0.94)',
-          border: '1px solid rgba(255, 255, 255, 0.12)',
-          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.65)',
+          border: '1px solid var(--hairline-strong)',
+          boxShadow: 'var(--specular), var(--shadow-modal)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -58,7 +58,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             alignItems: 'center',
             justifyContent: 'space-between',
             padding: '16px 22px',
-            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+            borderBottom: '1px solid var(--hairline)',
           }}
         >
           <span className="serif" style={{ fontSize: '24px', color: '#F4F4F5' }}>
@@ -117,7 +117,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </div>
           </section>
 
-          <div style={{ height: '1px', background: 'rgba(255, 255, 255, 0.06)' }} />
+          <div style={{ height: '1px', background: 'var(--hairline)' }} />
 
           {/* Data & Backups Section */}
           <section style={{ display: 'grid', gap: '10px' }}>
@@ -134,13 +134,40 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </span>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
-              <button className="sleek-btn" onClick={onExportJSON} style={{ justifyContent: 'flex-start' }}>
+              <button
+                className="sleek-btn"
+                onClick={onExportJSON}
+                style={{
+                  justifyContent: 'flex-start',
+                  boxShadow: 'var(--specular)',
+                  transition:
+                    'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring), box-shadow 0.24s var(--ease-out-expo)',
+                }}
+              >
                 <Download size={14} /> Export JSON
               </button>
-              <button className="sleek-btn" onClick={onImportJSON} style={{ justifyContent: 'flex-start' }}>
+              <button
+                className="sleek-btn"
+                onClick={onImportJSON}
+                style={{
+                  justifyContent: 'flex-start',
+                  boxShadow: 'var(--specular)',
+                  transition:
+                    'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring), box-shadow 0.24s var(--ease-out-expo)',
+                }}
+              >
                 <Upload size={14} /> Import JSON
               </button>
-              <button className="sleek-btn" onClick={onExportICS} style={{ justifyContent: 'flex-start' }}>
+              <button
+                className="sleek-btn"
+                onClick={onExportICS}
+                style={{
+                  justifyContent: 'flex-start',
+                  boxShadow: 'var(--specular)',
+                  transition:
+                    'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring), box-shadow 0.24s var(--ease-out-expo)',
+                }}
+              >
                 <CalendarPlus size={14} /> Export .ics
               </button>
               <button
@@ -150,7 +177,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     onResetDefaults();
                   }
                 }}
-                style={{ justifyContent: 'flex-start' }}
+                style={{
+                  justifyContent: 'flex-start',
+                  boxShadow: 'var(--specular)',
+                  transition:
+                    'background-color 0.24s var(--ease-out-expo), border-color 0.24s var(--ease-out-expo), color 0.24s var(--ease-out-expo), transform 0.22s var(--ease-spring), box-shadow 0.24s var(--ease-out-expo)',
+                }}
               >
                 <RotateCcw size={14} /> Reset Defaults
               </button>

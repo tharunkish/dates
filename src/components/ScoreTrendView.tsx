@@ -96,7 +96,8 @@ export const ScoreTrendView: React.FC<ScoreTrendViewProps> = ({ exams, onSelectE
             padding: '2px',
             borderRadius: '8px',
             background: 'rgba(18, 20, 24, 0.55)',
-            border: '1px solid var(--border)',
+            border: '1px solid var(--hairline)',
+            boxShadow: 'var(--specular), var(--shadow-card)',
           }}
         >
           {(
@@ -113,10 +114,14 @@ export const ScoreTrendView: React.FC<ScoreTrendViewProps> = ({ exams, onSelectE
                 fontSize: '12px',
                 fontWeight: mode === m.id ? 600 : 400,
                 borderRadius: '6px',
-                border: 'none',
+                border: '1px solid transparent',
                 background: mode === m.id ? 'rgba(255,255,255,0.12)' : 'transparent',
                 color: mode === m.id ? '#F4F4F5' : '#A1A1AA',
                 cursor: 'pointer',
+                boxShadow: mode === m.id ? 'var(--specular), var(--shadow-card)' : undefined,
+                transform: mode === m.id ? 'translateY(-0.5px)' : 'translateY(0)',
+                transition:
+                  'transform 0.32s var(--ease-spring), background-color 0.28s var(--ease-out-expo), border-color 0.28s var(--ease-out-expo), color 0.22s ease, box-shadow 0.28s var(--ease-out-expo)',
               }}
             >
               {m.label}
@@ -136,13 +141,44 @@ export const ScoreTrendView: React.FC<ScoreTrendViewProps> = ({ exams, onSelectE
       </div>
 
       {visibleExams.length === 0 ? (
-        <div className="sleek-card" style={{ padding: '44px 20px', textAlign: 'center', color: '#71717A', fontSize: '13.5px' }}>
+        <div
+          className="sleek-card stagger-item"
+          style={
+            {
+              padding: '44px 20px',
+              textAlign: 'center',
+              color: '#71717A',
+              fontSize: '13.5px',
+              animationFillMode: 'backwards',
+              ['--i' as string]: 0,
+            } as React.CSSProperties
+          }
+        >
           {mode === 'competitive'
             ? 'No competitive percentiles logged yet. Open any Mock, KCET, or JEE exam to log your %ile.'
             : 'No Preboard or Board scores logged yet.'}
         </div>
       ) : (
-        <div className="sleek-card" style={{ padding: '16px' }}>
+        <div
+          className="sleek-card stagger-item"
+          onMouseEnter={(e) => {
+            e.currentTarget.style.boxShadow = 'var(--specular), var(--shadow-card-hover)';
+            e.currentTarget.style.borderColor = 'var(--hairline-strong)';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.boxShadow = 'var(--specular), var(--shadow-card)';
+            e.currentTarget.style.borderColor = 'var(--hairline)';
+          }}
+          style={
+            {
+              padding: '16px',
+              animationFillMode: 'backwards',
+              ['--i' as string]: 0,
+              transition:
+                'transform 0.32s var(--ease-spring), border-color 0.28s var(--ease-out-expo), background-color 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo)',
+            } as React.CSSProperties
+          }
+        >
           <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block' }}>
             {[25, 50, 75, 100].map((v) => (
               <g key={v}>
@@ -243,7 +279,16 @@ export const ScoreTrendView: React.FC<ScoreTrendViewProps> = ({ exams, onSelectE
       )}
 
       {subjectRadar.items.some((i) => i.pct !== null) && (
-        <div className="sleek-card" style={{ padding: '16px' }}>
+        <div
+          className="sleek-card stagger-item"
+          style={
+            {
+              padding: '16px',
+              animationFillMode: 'backwards',
+              ['--i' as string]: 1,
+            } as React.CSSProperties
+          }
+        >
           <div style={{ fontSize: '12px', fontWeight: 600, color: '#A1A1AA', marginBottom: '10px' }}>
             Subject Averages
             {subjectRadar.weakest && (
@@ -253,8 +298,24 @@ export const ScoreTrendView: React.FC<ScoreTrendViewProps> = ({ exams, onSelectE
             )}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
-            {subjectRadar.items.map((item) => (
-              <div key={item.label} style={{ padding: '10px 12px', borderRadius: '8px', background: 'rgba(255,255,255,0.03)' }}>
+            {subjectRadar.items.map((item, idx) => (
+              <div
+                key={item.label}
+                className="stagger-item"
+                style={
+                  {
+                    padding: '10px 12px',
+                    borderRadius: '8px',
+                    background: 'rgba(255,255,255,0.03)',
+                    border: '1px solid var(--hairline)',
+                    boxShadow: 'var(--specular), var(--shadow-card)',
+                    animationFillMode: 'backwards',
+                    ['--i' as string]: idx + 1,
+                    transition:
+                      'transform 0.32s var(--ease-spring), border-color 0.28s var(--ease-out-expo), background-color 0.28s var(--ease-out-expo), box-shadow 0.28s var(--ease-out-expo)',
+                  } as React.CSSProperties
+                }
+              >
                 <div style={{ fontSize: '11.5px', color: '#A1A1AA', marginBottom: '4px' }}>{item.label}</div>
                 <div className="mono" style={{ fontSize: '18px', fontWeight: 600, color: item.pct !== null ? item.color : '#52525B' }}>
                   {item.pct !== null ? `${item.pct}%` : '—'}

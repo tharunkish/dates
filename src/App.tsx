@@ -94,9 +94,27 @@ const FULL_PORTION_EXAM_IDS = new Set([
 
 // Map previous full-portion names to the new names so user progress is preserved during upgrade.
 const FULL_PORTION_PREV_NAMES: Record<string, string> = {
-  'rigid body dynamics': 'rotational motion',
-  'purification': 'purification and characterisation of organic compounds',
+  // Physics
+  'units and measurements': 'basic maths, units and dimensions',
+  'laws of motion': 'laws of motion and friction',
+  'work, energy and power': 'work, energy, power and circular motion',
+  'rotational motion': 'rigid body dynamics',
+  'fluid mech': 'fluid mechanics',
+  'properties of matter': 'properties of matter',
+  'magnetic effects of current and magnetism': 'magnetism',
+  'alternating currents': 'alternating current',
+  'electronic devices': 'semiconductors',
+  // Chemistry
+  'some basic concepts in chemistry': 'some basic concepts of chemistry',
+  'chemical bonding and molecular structure': 'chemical bonding',
+  'chemical thermodynamics': 'thermodynamics and thermochemistry',
+  'alcohols, phenols, and ethers': 'alcohols, phenols and ethers',
+  'aldehydes, ketones, and carboxylic acids': 'aldehydes, ketones and carboxylic acids',
   'goc': 'general organic chemistry',
+  // Maths
+  'three-dimensional geometry': '3d geometry',
+  'vector algebra': 'vectors',
+  'trigonometry': 'trigonometric identities and equations',
 };
 
 function sameChapterNames(a?: ChapterItem[], b?: ChapterItem[]): boolean {

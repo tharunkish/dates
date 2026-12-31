@@ -37,7 +37,7 @@ Repo memory for fresh threads. Keep this short, accurate, and up to date so new 
 - `ChapterItem`: `id`, `name`, `stage?`, `doneAt?` (stale check), `confidence?: 'weak' | 'okay' | 'strong'`, `notes?`, `flagged?`, `plannedDate?` (`YYYY-MM-DD`), `planOrder?` (sort index inside `plannedDate`).
 - `TodoItem`: `updatedAt?` and `deleted?` (tombstone) for deterministic cloud-sync merges.
 - `StudySession` / `ActiveSession`: chapter-keyed study timer (`${subject}:${normalizeChapterName(name)}`) with `targetStage`, `seconds`, and `questions`. `ActiveSession` adds `mode?: 'open' | 'countdown'`, `durationSeconds?`, `pausedAt?`, and `pausedMs?` (non-paused elapsed via `getActiveElapsedSeconds`).
-- **Full-portion PCM seed lists:** `FULL_PHY` (21), `FULL_CHEM` (22), `FULL_MATHS` (16) in `src/data/seedExams.ts`, applied to all 20 full-portion KCET, JEE Main, JEE Advanced, BITSAT, and VITEEE exams. `upgradeFullSyllabusPortions` in `src/App.tsx` migrates saved/synced exams on load and sync pull while preserving matching chapter progress/notes/plannedDates.
+- **Full-portion PCM seed lists:** `FULL_PHY` (24), `FULL_CHEM` (20), `FULL_MATHS` (27) in `src/data/seedExams.ts`, applied to all 20 full-portion KCET, JEE Main, JEE Advanced, BITSAT, and VITEEE exams. `upgradeFullSyllabusPortions` in `src/App.tsx` migrates saved/synced exams on load and sync pull while preserving matching chapter progress/notes/plannedDates.
 
 ## Key Files
 - `src/App.tsx` — app shell, state, localStorage/cloud sync, migration helpers, shortcuts

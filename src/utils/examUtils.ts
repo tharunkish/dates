@@ -275,12 +275,15 @@ export function getPacing(exam: ExamEntry, now: Date = new Date()) {
   const adjustedDays = now.getHours() >= 15 ? rawDays - 1 : rawDays;
   const daysLeft = Math.max(1, adjustedDays);
   const perDay = remaining === 0 ? 0 : Number((remaining / daysLeft).toFixed(1));
+  const perDayExclPractice =
+    remainingExclPractice === 0 ? 0 : Number((remainingExclPractice / daysLeft).toFixed(1));
   return {
     remaining,
     remainingExclPractice,
     inPractice: stats.inPractice,
     daysLeft,
     perDay,
+    perDayExclPractice,
     isBehind: !cd.isPast && remaining > 0 && perDay > 3,
   };
 }

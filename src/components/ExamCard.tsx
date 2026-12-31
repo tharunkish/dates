@@ -549,7 +549,11 @@ export const ExamCard: React.FC<ExamCardProps> = ({
                   </Chip>
                 ) : (
                   <Chip color="#A1A1AA" bg="rgba(255,255,255,0.04)" border="rgba(255,255,255,0.08)">
-                    {insights.remaining} left · {pacing.perDay}/day
+                    {insights.remaining}
+                    {insights.remainingExclPractice !== insights.remaining
+                      ? ` (${insights.remainingExclPractice})`
+                      : ''}{' '}
+                    left · {pacing.perDay}/day
                   </Chip>
                 )}
                 {insights.dueRevision > 0 && (

@@ -250,18 +250,20 @@ export function getPortionStats(exam: ExamEntry) {
   ];
   const total = all.length;
   const done = all.filter((c) => getChapterStage(c) === 'revised').length;
+  const inPractice = all.filter((c) => getChapterStage(c) === 'practice').length;
   const pct =
     total === 0
       ? 0
       : Math.round(
           (all.reduce((sum, c) => sum + STAGE_META[getChapterStage(c)].weight, 0) / total) * 100
         );
-  return { total, done, pct };
+  return { total, done, inPractice, pct };
 }
 
 export function getPacing(exam: ExamEntry, now: Date = new Date()) {
   const stats = getPortionStats(exam);
   const remaining = stats.total - stats.done;
+  const remainingExclPractice = Math.max(0, remaining - stats.inPractice);
   const cd = getCountdown(exam, now);
   const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const targetMidnight = new Date(
@@ -275,6 +277,8 @@ export function getPacing(exam: ExamEntry, now: Date = new Date()) {
   const perDay = remaining === 0 ? 0 : Number((remaining / daysLeft).toFixed(1));
   return {
     remaining,
+    remainingExclPractice,
+    inPractice: stats.inPractice,
     daysLeft,
     perDay,
     isBehind: !cd.isPast && remaining > 0 && perDay > 3,
@@ -315,6 +319,7 @@ export interface ChapterInsights {
   done: number;
   pct: number;
   remaining: number;
+  remainingExclPractice: number;
   weak: number;
   flagged: number;
   dueRevision: number;
@@ -365,6 +370,7 @@ export function getChapterInsights(exam: ExamEntry, now: Date = new Date()): Cha
     done: stats.done,
     pct: stats.pct,
     remaining: stats.total - stats.done,
+    remainingExclPractice: Math.max(0, stats.total - stats.done - stats.inPractice),
     weak,
     flagged,
     dueRevision,

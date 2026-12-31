@@ -257,7 +257,11 @@ export const ExamDetailModal: React.FC<ExamDetailModalProps> = ({
                 Syllabus
                 {!countdown.isPast && pacing.remaining > 0 && (
                   <span style={{ marginLeft: '10px', color: pacing.isBehind ? '#F87171' : '#71717A' }}>
-                    · {pacing.remaining} left ({pacing.perDay}/day needed)
+                    · {pacing.remaining}
+                    {pacing.remainingExclPractice !== pacing.remaining
+                      ? ` (${pacing.remainingExclPractice})`
+                      : ''}{' '}
+                    left ({pacing.perDay}/day needed)
                   </span>
                 )}
               </span>
